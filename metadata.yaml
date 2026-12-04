@@ -1,0 +1,5 @@
+homepage: "https://usertick.com"
+documentation: "https://docs.usertick.com/installation"
+versions:
+  - sha: REPLACE_WITH_THE_COMMIT_SHA_OF_THE_FIRST_RELEASE
+    changeNotes: First version. Load Usertick from the site ID, and send custom events with properties.

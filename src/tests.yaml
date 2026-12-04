@@ -1,0 +1,48 @@
+scenarios:
+- name: Load Usertick injects the site file and reports success
+  code: |-
+    let injected;
+    let token;
+    mock('injectScript', (url, onSuccess, onFailure, cacheToken) => {
+      injected = url;
+      token = cacheToken;
+      onSuccess();
+    });
+    runCode({siteId: '123E4567-E89B-42D3-A456-426614174000', action: 'load'});
+    assertThat(injected).isEqualTo('https://cdn.usertick.com/s/123e4567-e89b-42d3-a456-426614174000.js');
+    assertThat(token).isEqualTo('usertick');
+    assertApi('gtmOnSuccess').wasCalled();
+- name: A site file that fails to load reports failure
+  code: |-
+    mock('injectScript', (url, onSuccess, onFailure) => {
+      onFailure();
+    });
+    runCode({siteId: '123e4567-e89b-42d3-a456-426614174000', action: 'load'});
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: An event before Usertick is on the page waits on the queue
+  code: |-
+    let pushed;
+    mock('injectScript', (url, onSuccess) => {
+      onSuccess();
+    });
+    mock('copyFromWindow', (key) => undefined);
+    mock('createQueue', (name) => {
+      return (item) => {
+        pushed = item;
+      };
+    });
+    runCode({siteId: '123e4567-e89b-42d3-a456-426614174000', action: 'event', eventName: 'purchase_completed', eventProperties: [{name: 'total', value: '49.90'}]});
+    assertThat(pushed).isEqualTo(['purchase_completed', {total: '49.90'}]);
+    assertApi('callInWindow').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+- name: An event with the widget loaded goes to Usertick trigger
+  code: |-
+    mock('injectScript', (url, onSuccess) => {
+      onSuccess();
+    });
+    mock('copyFromWindow', (key) => key === 'Usertick._loaded' ? true : undefined);
+    mock('callInWindow', (path, name, properties) => {});
+    runCode({siteId: '123e4567-e89b-42d3-a456-426614174000', action: 'event', eventName: 'signup_completed', eventProperties: []});
+    assertApi('callInWindow').wasCalledWith('Usertick.trigger', 'signup_completed', undefined);
+setup: ''

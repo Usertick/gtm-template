@@ -1,0 +1,87 @@
+[
+  {
+    "type": "TEXT",
+    "name": "siteId",
+    "displayName": "Site ID",
+    "simpleValueType": true,
+    "help": "In Usertick, go to Settings, then Sites, open the site and copy its site ID: the part of the install code between /s/ and .js.",
+    "valueValidators": [
+      {
+        "type": "NON_EMPTY"
+      },
+      {
+        "type": "REGEX",
+        "args": [
+          "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        ],
+        "errorMessage": "Enter the site ID from Usertick, such as 123e4567-e89b-42d3-a456-426614174000."
+      }
+    ]
+  },
+  {
+    "type": "SELECT",
+    "name": "action",
+    "displayName": "Action",
+    "macrosInSelect": false,
+    "selectItems": [
+      {
+        "value": "load",
+        "displayValue": "Load Usertick"
+      },
+      {
+        "value": "event",
+        "displayValue": "Send a custom event"
+      }
+    ],
+    "simpleValueType": true,
+    "defaultValue": "load",
+    "help": "Load Usertick shows your website surveys; fire it on All Pages. Send a custom event opens a survey whose trigger is Custom event with the same name; it loads Usertick too, so it works without the other tag."
+  },
+  {
+    "type": "TEXT",
+    "name": "eventName",
+    "displayName": "Event name",
+    "simpleValueType": true,
+    "help": "The name a survey's Custom event trigger listens for, such as purchase_completed.",
+    "valueValidators": [
+      {
+        "type": "NON_EMPTY"
+      }
+    ],
+    "enablingConditions": [
+      {
+        "paramName": "action",
+        "paramValue": "event",
+        "type": "EQUALS"
+      }
+    ]
+  },
+  {
+    "type": "SIMPLE_TABLE",
+    "name": "eventProperties",
+    "displayName": "Event properties (optional)",
+    "help": "Values a survey's trigger can match, such as total or plan. Usertick keeps them in the visitor's browser to decide whether a survey opens.",
+    "simpleTableColumns": [
+      {
+        "defaultValue": "",
+        "displayName": "Name",
+        "name": "name",
+        "type": "TEXT"
+      },
+      {
+        "defaultValue": "",
+        "displayName": "Value",
+        "name": "value",
+        "type": "TEXT"
+      }
+    ],
+    "newRowButtonText": "Add property",
+    "enablingConditions": [
+      {
+        "paramName": "action",
+        "paramValue": "event",
+        "type": "EQUALS"
+      }
+    ]
+  }
+]

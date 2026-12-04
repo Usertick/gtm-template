@@ -1,0 +1,15 @@
+{
+  "name": "usertick-gtm-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Usertick's Google Tag Manager tag template: loads the site's Usertick file and sends custom events.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/code.test.mjs test/template.test.mjs"
+  }
+}
