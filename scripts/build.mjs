@@ -16,7 +16,7 @@ const info = {
   categories: ["SURVEY", "ANALYTICS"],
   brand: { id: "github.com_Usertick", displayName: "Usertick", thumbnail },
   description:
-    "Shows your Usertick website surveys on your site from its site ID, and sends custom events that open a survey at the right moment, such as after a purchase. Documentation: https://docs.usertick.com/installation",
+    "Shows your Usertick website surveys on your site from its site ID, and sends custom events that open a survey at the right moment, such as after a purchase. Documentation: https://docs.usertick.com/installation/google-tag-manager",
   containerContexts: ["WEB"],
 };
 

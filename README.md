@@ -8,7 +8,7 @@ The Community Template Gallery tag template for [Usertick](https://usertick.com)
   the same name, such as `purchase_completed` after a checkout. It loads Usertick too, so it works without the other tag.
 
 Find the site ID in Usertick under Settings, Sites, Install code: the part of the install code between `/s/` and `.js`.
-Usertick's documentation: https://docs.usertick.com/installation
+Usertick's documentation: https://docs.usertick.com/installation/google-tag-manager
 
 ## Develop
 
